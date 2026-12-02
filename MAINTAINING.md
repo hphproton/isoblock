@@ -20,7 +20,7 @@ Read `ROADMAP.md`, `QUESTIONS.md` and the newest files in `log/`.
 - Work on a maintainer branch. Write the answer under the question in `QUESTIONS.md`.
 - If the answer changes behavior, update `SPEC.md` in the same commit.
 - If expected results change, recompute them with an implementation independent of the builder's code, and commit the updated `tests/fixtures/*.expected.json` or `tests/golden/` files with the spec change.
-- Push the branch and give the owner a link that opens the pull request with its title and description filled in (`https://github.com/hphproton/isoblock/compare/main...<branch>?expand=1&title=<title>&body=<description>`, URL-encoded), the description holding a squash commit message. Do not open pull requests through the API: the environment adds a session link to the description, and GitHub keeps the first version in the edit history even after a fix.
+- Push the branch and give the owner a link that opens the pull request with its title and description filled in (`https://github.com/hphproton/isoblock/compare/main...<branch>?expand=1&title=<title>&body=<description>`, URL-encoded), the description holding a squash commit message as two parts, its subject and its body (Release, step 2). Do not open pull requests through the API: the environment adds a session link to the description, and GitHub keeps the first version in the edit history even after a fix.
 
 ## Review a builder branch
 
@@ -70,7 +70,7 @@ Write the result in `log/<yyyy-mm-dd>-maintainer-<n>.md`: steps run, outcomes, d
 ## Release
 
 1. On the reviewed builder branch, make one release commit: set `version` in `package.json` (stage N → `0.N.0`) and the same version on the status line of `README.md` (a repository test compares them); rename `Unreleased` in `CHANGELOG.md` to that version; mark the stage done in `ROADMAP.md` and open the next one with the fixtures and expected results it needs (SPEC section 17). When those are not ready, leave the next stage closed and open it later from a maintainer branch; add your review log. Push the branch.
-2. Comment on the builder's pull request: the review result and a squash commit message without session links. Use a comment, not a formal approval. Read the comment back: if your environment added a link to your session, delete the comment and post it again without the link (a deleted comment leaves no history; an edited one does).
+2. Comment on the builder's pull request: the review result and a squash commit message without session links, given as two parts, the subject alone and then the body with its trailers. GitHub fills in the subject from the pull request's title, so a subject pasted with the body is repeated in the commit. Use a comment, not a formal approval. Read the comment back: if your environment added a link to your session, delete the comment and post it again without the link (a deleted comment leaves no history; an edited one does).
 3. Tell the owner the pull request is ready. The owner squash-merges it. Do not merge or push to `main` yourself.
 4. After the merge, check that the new commit on `main` carries the owner's identity, and write the outcome in your next log.
 
