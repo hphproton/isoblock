@@ -336,7 +336,7 @@ Not in stage 16: slices of a set length or along the short axis for long thin ob
 
 **Done when:** all tests pass, `npm run test:godot` passes, earlier fixtures still match (with `tests/fixtures/runtime4/` in place of `tests/fixtures/runtime3/`), the workflow `ci` passes on the branch, `npm run check:publish` reports nothing, the branch is named `builder/stage-16`, its session log names the tool and model, gives the test counts with skipped tests and ends with the pull request's title and description, and the stage 16 criteria in SPEC section 17 hold.
 
-## Stage 17 · open
+## Stage 17 · done (0.17.0)
 
 Test positions of `sort_consistency` (SPEC sections 9.10, 11.4, 17, 18). Core and CLI; the editor's check panel shows the new results as it shows the others, and nothing else changes in the editor, the runtime file or the Godot adapter. The scene format grows without a break (`isoblock/1` stays: `parts`, `lanes`, `edges` and `allow` on `sort_consistency`, `--parts` on `occluders`); no new dependency. Fixtures, all in new files so that the suite of release 0.16.0 still passes on this branch: `tests/fixtures/actor/` (the scene `actor.scene.json` with a raised walkway whose parts are a slab and two rails, a roofed shelter, a ramp lane, an L-shaped road lane with a blocked corner, a diagonal lane under a viaduct, a lane of zero length and two states; `cases.json` with the check results in every state and occluders with and without `--parts`; `invalid/`).
 
