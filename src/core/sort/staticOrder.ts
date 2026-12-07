@@ -1,11 +1,14 @@
 import { boxInfo, pairOrder, type BoxInfo } from "../drawOrder";
 import { EPS, type Box } from "../geometry";
+import { projector } from "../projection";
 import type { Camera, Scene, Vec3 } from "../types";
+import { boxOutline, convexOverlapArea } from "./outline";
 import { sceneSprites, type Sprite } from "./sprites";
 
 interface VotePiece {
   readonly box: Box;
   readonly info: BoxInfo;
+  readonly outline: readonly (readonly [number, number])[];
 }
 
 interface VoteSprite {
@@ -42,7 +45,11 @@ function screenOf(pieces: readonly VotePiece[]): readonly [number, number, numbe
   return [x0, y0, x1, y1];
 }
 
-/** -1 when every vote puts S first, 1 when every vote puts T first, 0 when the sprites need no order. */
+/**
+ * -1 when every vote puts S first, 1 when every vote puts T first, 0 when the sprites need no order.
+ * A pair of pieces votes only when the area of the intersection of the two outlines is more than
+ * EPS, so outlines that only touch need no order (SPEC 9.11).
+ */
 function relate(s: VoteSprite, t: VoteSprite, c: Vec3): -1 | 0 | 1 {
   if (!screensOverlap(s.screen, t.screen)) return 0;
   let before = false;
@@ -51,8 +58,9 @@ function relate(s: VoteSprite, t: VoteSprite, c: Vec3): -1 | 0 | 1 {
     for (const q of t.pieces) {
       if (intersect(p.box, q.box)) continue;
       const vote = pairOrder(p.info, q.info, c);
+      if (vote === 0 || convexOverlapArea(p.outline, q.outline) <= EPS) continue;
       if (vote < 0) before = true;
-      else if (vote > 0) after = true;
+      else after = true;
     }
   }
   if (before === after) return 0;
@@ -69,8 +77,13 @@ function earlier(a: VoteSprite, b: VoteSprite): boolean {
  * earliest sprite.
  */
 export function staticOrder(sprites: readonly Sprite[], camera: Camera, c: Vec3): readonly number[] {
+  const at = projector(camera);
   const items: VoteSprite[] = sprites.map((sprite, index) => {
-    const pieces = sprite.pieces.map((piece) => ({ box: piece.box, info: boxInfo(piece.box, camera, c) }));
+    const pieces = sprite.pieces.map((piece) => ({
+      box: piece.box,
+      info: boxInfo(piece.box, camera, c),
+      outline: boxOutline(piece.box, at),
+    }));
     return { key: sprite.key, index, pieces, screen: screenOf(pieces) };
   });
   const n = items.length;
