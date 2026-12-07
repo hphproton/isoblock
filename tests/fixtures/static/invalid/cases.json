@@ -1,0 +1,13 @@
+{
+  "cases": [
+    {
+      "file": "clear-parts-value.invalid.json",
+      "code": "E_SCHEMA",
+      "scene": "clear",
+      "contains": [
+        "parts"
+      ],
+      "excludes": []
+    }
+  ]
+}

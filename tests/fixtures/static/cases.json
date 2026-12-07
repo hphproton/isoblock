@@ -1,0 +1,519 @@
+{
+  "tolerance": {
+    "value": 0.01,
+    "valuePx": 1,
+    "runtime": 0.000001
+  },
+  "checks": [
+    {
+      "scene": "tests/fixtures/static/touch.scene.json",
+      "state": null,
+      "checks": [
+        {
+          "id": "wall_order",
+          "check": "sort_consistency",
+          "status": "pass",
+          "value": 0,
+          "threshold": 0,
+          "ids": [],
+          "worst": 0,
+          "positions": 525,
+          "pairs": []
+        },
+        {
+          "id": "all_order",
+          "check": "sort_consistency",
+          "status": "pass",
+          "value": 0,
+          "threshold": 0,
+          "ids": [],
+          "worst": 0,
+          "positions": 1429,
+          "pairs": []
+        },
+        {
+          "id": "all_key",
+          "check": "sort_consistency",
+          "status": "fail",
+          "value": 4,
+          "threshold": 0,
+          "ids": [
+            "house",
+            "front",
+            "scooter",
+            "wall"
+          ],
+          "worst": 185.56,
+          "positions": 1429
+        },
+        {
+          "id": "apart",
+          "check": "no_overlap",
+          "status": "pass",
+          "value": 0,
+          "threshold": 0,
+          "ids": [],
+          "pairs": []
+        }
+      ]
+    },
+    {
+      "scene": "tests/fixtures/static/touch.scene.json",
+      "state": "plain",
+      "checks": [
+        {
+          "id": "wall_order",
+          "check": "sort_consistency",
+          "status": "pass",
+          "value": 0,
+          "threshold": 0,
+          "ids": [],
+          "worst": 0,
+          "positions": 525,
+          "pairs": []
+        },
+        {
+          "id": "all_order",
+          "check": "sort_consistency",
+          "status": "pass",
+          "value": 0,
+          "threshold": 0,
+          "ids": [],
+          "worst": 0,
+          "positions": 1429,
+          "pairs": []
+        },
+        {
+          "id": "all_key",
+          "check": "sort_consistency",
+          "status": "fail",
+          "value": 4,
+          "threshold": 0,
+          "ids": [
+            "house",
+            "front",
+            "scooter",
+            "wall"
+          ],
+          "worst": 185.56,
+          "positions": 1429
+        },
+        {
+          "id": "apart",
+          "check": "no_overlap",
+          "status": "pass",
+          "value": 0,
+          "threshold": 0,
+          "ids": [],
+          "pairs": []
+        }
+      ]
+    },
+    {
+      "scene": "tests/fixtures/static/touch.scene.json",
+      "state": "away",
+      "checks": [
+        {
+          "id": "wall_order",
+          "check": "sort_consistency",
+          "status": "pass",
+          "value": 0,
+          "threshold": 0,
+          "ids": [],
+          "worst": 0,
+          "positions": 525,
+          "pairs": []
+        },
+        {
+          "id": "all_order",
+          "check": "sort_consistency",
+          "status": "pass",
+          "value": 0,
+          "threshold": 0,
+          "ids": [],
+          "worst": 0,
+          "positions": 1353,
+          "pairs": []
+        },
+        {
+          "id": "all_key",
+          "check": "sort_consistency",
+          "status": "fail",
+          "value": 3,
+          "threshold": 0,
+          "ids": [
+            "house",
+            "front",
+            "wall"
+          ],
+          "worst": 183.05,
+          "positions": 1353
+        },
+        {
+          "id": "apart",
+          "check": "no_overlap",
+          "status": "pass",
+          "value": 0,
+          "threshold": 0,
+          "ids": [],
+          "pairs": []
+        }
+      ]
+    },
+    {
+      "scene": "tests/fixtures/static/clear.scene.json",
+      "state": null,
+      "checks": [
+        {
+          "id": "box_2",
+          "check": "lane_clear",
+          "status": "fail",
+          "value": 4,
+          "threshold": 0,
+          "ids": [
+            "lamp",
+            "column",
+            "bench",
+            "kiosk"
+          ]
+        },
+        {
+          "id": "parts_2",
+          "check": "lane_clear",
+          "status": "fail",
+          "value": 2,
+          "threshold": 0,
+          "ids": [
+            "bench",
+            "kiosk"
+          ]
+        },
+        {
+          "id": "parts_4",
+          "check": "lane_clear",
+          "status": "fail",
+          "value": 3,
+          "threshold": 0,
+          "ids": [
+            "lamp",
+            "bench",
+            "kiosk"
+          ]
+        },
+        {
+          "id": "parts_5",
+          "check": "lane_clear",
+          "status": "fail",
+          "value": 4,
+          "threshold": 0,
+          "ids": [
+            "lamp",
+            "column",
+            "bench",
+            "kiosk"
+          ]
+        },
+        {
+          "id": "parts_open",
+          "check": "lane_clear",
+          "status": "fail",
+          "value": 4,
+          "threshold": 0,
+          "ids": [
+            "lamp",
+            "column",
+            "bench",
+            "kiosk"
+          ]
+        },
+        {
+          "id": "parts_false",
+          "check": "lane_clear",
+          "status": "fail",
+          "value": 4,
+          "threshold": 0,
+          "ids": [
+            "lamp",
+            "column",
+            "bench",
+            "kiosk"
+          ]
+        },
+        {
+          "id": "parts_ignore",
+          "check": "lane_clear",
+          "status": "fail",
+          "value": 1,
+          "threshold": 0,
+          "ids": [
+            "bench"
+          ]
+        },
+        {
+          "id": "ramp_box",
+          "check": "lane_clear",
+          "status": "fail",
+          "value": 1,
+          "threshold": 0,
+          "ids": [
+            "gantry"
+          ]
+        },
+        {
+          "id": "ramp_parts_1",
+          "check": "lane_clear",
+          "status": "pass",
+          "value": 0,
+          "threshold": 0,
+          "ids": []
+        },
+        {
+          "id": "ramp_parts_15",
+          "check": "lane_clear",
+          "status": "fail",
+          "value": 1,
+          "threshold": 0,
+          "ids": [
+            "gantry"
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "tests/fixtures/static/clear.scene.json",
+      "state": "night",
+      "checks": [
+        {
+          "id": "box_2",
+          "check": "lane_clear",
+          "status": "fail",
+          "value": 4,
+          "threshold": 0,
+          "ids": [
+            "lamp",
+            "column",
+            "bench",
+            "kiosk"
+          ]
+        },
+        {
+          "id": "parts_2",
+          "check": "lane_clear",
+          "status": "fail",
+          "value": 2,
+          "threshold": 0,
+          "ids": [
+            "bench",
+            "kiosk"
+          ]
+        },
+        {
+          "id": "parts_4",
+          "check": "lane_clear",
+          "status": "fail",
+          "value": 2,
+          "threshold": 0,
+          "ids": [
+            "bench",
+            "kiosk"
+          ]
+        },
+        {
+          "id": "parts_5",
+          "check": "lane_clear",
+          "status": "fail",
+          "value": 3,
+          "threshold": 0,
+          "ids": [
+            "column",
+            "bench",
+            "kiosk"
+          ]
+        },
+        {
+          "id": "parts_open",
+          "check": "lane_clear",
+          "status": "fail",
+          "value": 3,
+          "threshold": 0,
+          "ids": [
+            "column",
+            "bench",
+            "kiosk"
+          ]
+        },
+        {
+          "id": "parts_false",
+          "check": "lane_clear",
+          "status": "fail",
+          "value": 4,
+          "threshold": 0,
+          "ids": [
+            "lamp",
+            "column",
+            "bench",
+            "kiosk"
+          ]
+        },
+        {
+          "id": "parts_ignore",
+          "check": "lane_clear",
+          "status": "fail",
+          "value": 1,
+          "threshold": 0,
+          "ids": [
+            "bench"
+          ]
+        },
+        {
+          "id": "ramp_box",
+          "check": "lane_clear",
+          "status": "fail",
+          "value": 1,
+          "threshold": 0,
+          "ids": [
+            "gantry"
+          ]
+        },
+        {
+          "id": "ramp_parts_1",
+          "check": "lane_clear",
+          "status": "pass",
+          "value": 0,
+          "threshold": 0,
+          "ids": []
+        },
+        {
+          "id": "ramp_parts_15",
+          "check": "lane_clear",
+          "status": "fail",
+          "value": 1,
+          "threshold": 0,
+          "ids": [
+            "gantry"
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "tests/fixtures/static/clear.scene.json",
+      "state": "gone",
+      "checks": [
+        {
+          "id": "box_2",
+          "check": "lane_clear",
+          "status": "fail",
+          "value": 3,
+          "threshold": 0,
+          "ids": [
+            "lamp",
+            "column",
+            "bench"
+          ]
+        },
+        {
+          "id": "parts_2",
+          "check": "lane_clear",
+          "status": "fail",
+          "value": 1,
+          "threshold": 0,
+          "ids": [
+            "bench"
+          ]
+        },
+        {
+          "id": "parts_4",
+          "check": "lane_clear",
+          "status": "fail",
+          "value": 2,
+          "threshold": 0,
+          "ids": [
+            "lamp",
+            "bench"
+          ]
+        },
+        {
+          "id": "parts_5",
+          "check": "lane_clear",
+          "status": "fail",
+          "value": 3,
+          "threshold": 0,
+          "ids": [
+            "lamp",
+            "column",
+            "bench"
+          ]
+        },
+        {
+          "id": "parts_open",
+          "check": "lane_clear",
+          "status": "fail",
+          "value": 3,
+          "threshold": 0,
+          "ids": [
+            "lamp",
+            "column",
+            "bench"
+          ]
+        },
+        {
+          "id": "parts_false",
+          "check": "lane_clear",
+          "status": "fail",
+          "value": 3,
+          "threshold": 0,
+          "ids": [
+            "lamp",
+            "column",
+            "bench"
+          ]
+        },
+        {
+          "id": "parts_ignore",
+          "check": "lane_clear",
+          "status": "fail",
+          "value": 1,
+          "threshold": 0,
+          "ids": [
+            "bench"
+          ]
+        },
+        {
+          "id": "ramp_box",
+          "check": "lane_clear",
+          "status": "fail",
+          "value": 1,
+          "threshold": 0,
+          "ids": [
+            "gantry"
+          ]
+        },
+        {
+          "id": "ramp_parts_1",
+          "check": "lane_clear",
+          "status": "pass",
+          "value": 0,
+          "threshold": 0,
+          "ids": []
+        },
+        {
+          "id": "ramp_parts_15",
+          "check": "lane_clear",
+          "status": "fail",
+          "value": 1,
+          "threshold": 0,
+          "ids": [
+            "gantry"
+          ]
+        }
+      ]
+    }
+  ],
+  "runtime": [
+    {
+      "name": "touch",
+      "scene": "tests/fixtures/static/touch.scene.json",
+      "runtime": "touch.runtime.json"
+    }
+  ]
+}
