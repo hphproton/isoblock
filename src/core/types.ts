@@ -159,6 +159,8 @@ export interface LaneClearCheck {
   readonly ignore?: readonly string[];
   /** Clear height above the lane. Absent means no upper bound (SPEC 9.5). */
   readonly height?: number;
+  /** Compare drawn part boxes instead of the size box (SPEC 9.11). Default false. */
+  readonly parts?: boolean;
 }
 
 export interface LaneReachesCheck {

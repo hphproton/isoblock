@@ -1,5 +1,5 @@
 import { clipToPiece, penetration } from "../convex";
-import { EPS, footprint, rectCorners, sizeBox } from "../geometry";
+import { EPS, footprint, rectCorners, sizeBox, worldParts } from "../geometry";
 import { shoelace } from "../polygon";
 import type { Lane, Scene, SceneObject, Vec2 } from "../types";
 import { pointHeight } from "./laneShape";
@@ -90,6 +90,14 @@ export function objectBlocksLane(scene: Scene, object: SceneObject, pieces: read
   const box = sizeBox(scene, object);
   const corners = rectCorners(footprint(scene, object));
   return pieces.some((piece) => blocksPiece(corners, piece, box.h0, box.h1 - box.h0, clear));
+}
+
+/** Drawn parts block the lane. An object without parts counts with its box (SPEC 9.11). */
+export function partsBlockLane(scene: Scene, object: SceneObject, pieces: readonly LanePiece[], clear: number | undefined): boolean {
+  return worldParts(scene, object).some((part) => {
+    const box = part.box;
+    return pieces.some((piece) => blocksPiece(rectCorners(box), piece, box.h0, box.h1 - box.h0, clear));
+  });
 }
 
 /** Area of the polygon clipped to the piece. */
