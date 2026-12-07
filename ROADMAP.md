@@ -360,14 +360,14 @@ Not in stage 17: fewer sprites for long objects or rows; zones and lanes drawn a
 
 The static order and `lane_clear` on parts (SPEC sections 9.11, 13.4, 17, 18). Core and CLI; the editor's check panel shows the results as it shows the others, and nothing else changes in the editor, the runtime file's format or the Godot adapter. The scene format grows without a break (`isoblock/1` stays: `parts` on `lane_clear`); the runtime file stays `isoblock-runtime/4`, with the `order` of the new rule; no new dependency. Fixtures, all in new files so that the suite of release 0.17.0 still passes on this branch: `tests/fixtures/static/` (the scene `touch.scene.json` with a window and a sign that touch on the screen and a lamp and a wall that a cycle used to part, two states, and its runtime file; the scene `clear.scene.json` with a lamp's arm, a column's head, a bench, a kiosk and a gantry over two lanes, two states; `cases.json` with the check results in every state and the runtime case; `invalid/`).
 
-- [ ] The static order: a pair of pieces votes only when its wrong area is more than EPS; the placing unchanged (SPEC sections 9.11 and 13.4)
-- [ ] The runtime file's `order` and `sort_consistency` with `engine: "order"` follow the new static order; the key rule, the painter's order of parts, the actor slot's rule and the Godot adapter (which reads `order`) are unchanged
-- [ ] `parts` on `lane_clear`: drawn part boxes over the lane's pieces, hidden parts excluded, an object without parts by its box (SPEC section 9.11)
-- [ ] Schema: `parts` on `lane_clear` a boolean (`E_SCHEMA`)
-- [ ] Tests load `tests/fixtures/static/` (check cases in every state, the runtime case exported twice, invalid); the stage 2 and stage 8 frame-time tests still pass
-- [ ] `CHANGELOG.md` says what changes in the static order and lists `parts` on `lane_clear`
-- [ ] `docs/AGENT_GUIDE.md` covers when outlines that touch need no order, what a cycle of needed orders does to the order (SPEC section 18), and `lane_clear` with `parts`
-- [ ] Session log says `branch ready for review`
+- [x] The static order: a pair of pieces votes only when its wrong area is more than EPS; the placing unchanged (SPEC sections 9.11 and 13.4)
+- [x] The runtime file's `order` and `sort_consistency` with `engine: "order"` follow the new static order; the key rule, the painter's order of parts, the actor slot's rule and the Godot adapter (which reads `order`) are unchanged
+- [x] `parts` on `lane_clear`: drawn part boxes over the lane's pieces, hidden parts excluded, an object without parts by its box (SPEC section 9.11)
+- [x] Schema: `parts` on `lane_clear` a boolean (`E_SCHEMA`)
+- [x] Tests load `tests/fixtures/static/` (check cases in every state, the runtime case exported twice, invalid); the stage 2 and stage 8 frame-time tests still pass
+- [x] `CHANGELOG.md` says what changes in the static order and lists `parts` on `lane_clear`
+- [x] `docs/AGENT_GUIDE.md` covers when outlines that touch need no order, what a cycle of needed orders does to the order (SPEC section 18), and `lane_clear` with `parts`
+- [x] Session log says `branch ready for review`
 
 Not in stage 18: placing a cycle of needed orders as a group (tried with the reference and left out, SPEC section 18); the actor slot by outlines; fewer sprites for long objects or rows; zones and lanes drawn at their heights in depth order with the objects. The Rust crate license texts in `THIRD_PARTY_NOTICES.md` are a maintainer task (`MAINTAINING.md`, Before distributing a build).
 
