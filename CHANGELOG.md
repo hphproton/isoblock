@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.18.0
 
 Stage 18: the static order and `lane_clear` on parts. The scene format stays `isoblock/1` (`parts` on `lane_clear`). The runtime file stays `isoblock-runtime/4`. Its `order` follows the new static order.
 

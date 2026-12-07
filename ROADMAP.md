@@ -356,7 +356,7 @@ Not in stage 17: fewer sprites for long objects or rows; zones and lanes drawn a
 
 **Done when:** all tests pass, earlier fixtures still match, the workflow `ci` passes on the branch, `npm run check:publish` reports nothing, the branch is named `builder/stage-17`, its session log names the tool and model, gives the test counts with skipped tests and ends with the pull request's title and description, and the stage 17 criteria in SPEC section 17 hold.
 
-## Stage 18 · open
+## Stage 18 · done (0.18.0)
 
 The static order and `lane_clear` on parts (SPEC sections 9.11, 13.4, 17, 18). Core and CLI; the editor's check panel shows the results as it shows the others, and nothing else changes in the editor, the runtime file's format or the Godot adapter. The scene format grows without a break (`isoblock/1` stays: `parts` on `lane_clear`); the runtime file stays `isoblock-runtime/4`, with the `order` of the new rule; no new dependency. Fixtures, all in new files so that the suite of release 0.17.0 still passes on this branch: `tests/fixtures/static/` (the scene `touch.scene.json` with a window and a sign that touch on the screen and a lamp and a wall that a cycle used to part, two states, and its runtime file; the scene `clear.scene.json` with a lamp's arm, a column's head, a bench, a kiosk and a gantry over two lanes, two states; `cases.json` with the check results in every state and the runtime case; `invalid/`).
 
