@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.18.0
+
+Stage 18: the static order and `lane_clear` on parts. The scene format stays `isoblock/1` (`parts` on `lane_clear`). The runtime file stays `isoblock-runtime/4`. Its `order` follows the new static order.
+
+### Changed
+
+- The static order counts a vote between two pieces only when the area of the intersection of their outlines is more than EPS. Pieces whose screen bounds overlap while their outlines only touch, or lie apart, need no order. The painter's order of parts, the actor slot and the wrong areas of `sort_consistency` are unchanged. A cycle is still broken only when no sprite is free, so a cycle of outlines that overlap still moves every sprite that must follow it toward the end of the order.
+- `sort_consistency` with `engine: "order"`, and the `order` of `isoblock-runtime/4`, follow that static order. On a scene whose sprites have no such touching vote, the orders and the check results are those of release 0.17.0. Export a scene again when a needed order came only from outlines that touch.
+
+### Added
+
+- `lane_clear` takes `parts`. With `true`, an object blocks the lane when a drawn part does: the part's rectangle overlaps a piece and the part takes space at the surface under that overlap, up to `height` when it is set. Hidden parts do not count. An object without parts keeps its size box. `parts` other than `true` or `false` is `E_SCHEMA`. Without the field, the size box is used.
+
 ## 0.17.0
 
 Stage 17: test positions of `sort_consistency`. The scene format stays `isoblock/1` (`parts`, `lanes`, `edges` and `allow` on `sort_consistency`, `--parts` on `occluders`). The runtime file stays `isoblock-runtime/4`.

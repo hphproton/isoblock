@@ -373,7 +373,8 @@
         "check": { "const": "lane_clear" },
         "lane": { "type": "string", "minLength": 1 },
         "ignore": { "type": "array", "items": { "type": "string" } },
-        "height": { "type": "number" }
+        "height": { "type": "number" },
+        "parts": { "type": "boolean" }
       }
     },
     "checkLaneReaches": {
